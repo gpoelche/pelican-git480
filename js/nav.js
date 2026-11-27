@@ -1,6 +1,16 @@
 //A very simple script that handles mobile navigation display settings.
+
+// Handles applying the light/dark mode theme
 document.querySelector(".theme-toggle").addEventListener("click", function(){
     document.querySelector("body").classList.toggle("light");
+
+    if(localStorage.getItem("lightMode")){
+        localStorage.removeItem("lightMode");
+    }
+
+    else{
+        localStorage.setItem("lightMode", true);
+    }
 });
 
 if(!document.querySelector(".login-body") && !document.querySelector(".signup-body")){
@@ -28,3 +38,10 @@ if(document.querySelector(".tracker-body")){{
         document.querySelector("#menuBlur").classList.add("hidden");
     });
 }}
+
+// Checks to see if lightmode preference is in localStorage. If so, apply the light theme styles to the body.
+document.addEventListener("DOMContentLoaded", function(){
+    if(localStorage.getItem("lightMode")){
+        document.querySelector("body").classList.toggle("light");
+    }
+});
