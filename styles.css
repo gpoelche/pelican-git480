@@ -2,11 +2,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Momo+Trust+Sans:wght@200..800&display=swap');
 
 :root{
-    --black: #303030;
-    --white: #fbfbfb;
-    --blue: #03045e;
-    --cyan: #90e9ef;
-
     /* I used this tool to help me create a concise color palette for this project. */
     /* https://www.iamsajid.com/ui-colors/ */
     --dark-bg-1: oklch(0.1 0.1 208);
@@ -337,7 +332,8 @@ footer{
     border: 1px solid var(--body-border);
     border-radius: var(--button-corner);
     max-width: min(90%, 800px);
-    height: 100%;
+    height: auto;
+    object-fit: cover;
     display: block;
     margin: 15px auto 0;
 }
@@ -447,12 +443,78 @@ footer{
     margin-bottom: 10px;
 }
 
+.radio-div label{
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.radio-div input{
+    display: none;
+}
+
+.radio-div .radio-span{
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--body-border);
+    border-radius: 50%;
+    margin-right: 15px;
+    box-sizing: border-box;
+    padding: 3px;
+}
+
+.radio-div .radio-span::after{
+    content: "";
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: var(--body-text-color);
+    border-radius: 50%;
+    transform: scale(0);
+}
+
+.radio-div input:checked + .radio-span::after{
+    transform: scale(100%);
+}
+
+.checkbox-div label{
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.checkbox-div input{
+    display: none;
+}
+
+.checkbox-div .checkbox-span{
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--body-border);
+    border-radius: 25%;
+    margin-right: 15px;
+    box-sizing: border-box;
+}
+
+.checkbox-div .checkbox-span::after{
+    content: "";
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: url("/assets/svg/svg_check.svg") center, var(--body-border);
+    transform: scale(0);
+}
+
+.checkbox-div input:checked + .checkbox-span::after{
+    transform: scale(100%);
+}
+
 .dropdown-div label, #filtersWrapper div:first-of-type legend, #filtersWrapper div:last-of-type legend{
     font-weight: bold;
     font-size: 1.15rem;
 }
 
-select, input[type=text]{
+select, input[type=text], input[type=password], input[type=email]{
     font-size: 1rem;
     padding: 5px 0;
     background-color: var(--body-bg-3);
@@ -463,11 +525,6 @@ select, input[type=text]{
 
 input[type=text]{
     padding-left: 10px;
-}
-
-input[type^=radio]{
-    height: 20px;
-    width: 20px;
 }
 
 #openFilters, #resetButton{
@@ -489,7 +546,7 @@ fieldset:first-of-type{
 /* TRACKER - FISH CARD LIST STYLES */
 #cardList{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 20px;
     margin: 0 20px;
 }
@@ -739,6 +796,14 @@ fieldset:first-of-type{
     background: var(--body-gradient-hover);
 }
 
+#login #rememberDiv{
+    flex-direction: row;
+}
+
+#rememberDiv input{
+    margin-right: 10px;
+}
+
 #login p, #signup p:last-of-type{
     font-size: var(--caption-size);
     font-style: italic;
@@ -755,6 +820,10 @@ fieldset:first-of-type{
 
 .error{
     color: var(--danger);
+}
+
+input:invalid{
+    border: 1px solid var(--danger);
 }
 
 .success{

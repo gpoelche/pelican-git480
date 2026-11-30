@@ -7,6 +7,14 @@
 
         <meta charset="utf-8">
 
+        <!-- Favicon - designed in Figma and exported using RealFaviconGenerator -->
+        <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
+        <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
+        <link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-title" content="Pelican" />
+        <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+
         <!-- TO DO: LINKS AND RELEVANT META TAGS -->
         <link rel="canonical" href="">
 
@@ -72,9 +80,9 @@
 
                 <!-- TO-DO: Add listed requirements for username and password that will be checked upon submission. -->
                 <form action="#">
-                    <div>
+                    <div id="emailDiv">
                         <label for="email">Email<span class="required">*</span></label>
-                        <input type="text" id="email" name="email">
+                        <input type="email" id="email" name="email" required>
                         
                         <div>
                             <ul>
@@ -83,21 +91,20 @@
                         </div>
                     </div>
 
-                    <div>
+                    <div id="userNameDiv">
                         <label for="userName">Username<span class="required">*</span></label>
-                        <input type="text" id="userName" name="userName">
+                        <input type="text" id="userName" name="userName" minlength="5" maxlength="15" pattern="^(?=.*[a-zA-z0-9]).{5,15}$" required>
                         
                         <div>
                             <ul>
                                 <li>A length of five to fifteen characters</li>
-                                <li>At least one number</li>
                             </ul>    
                         </div>
                     </div>
 
-                    <div>
+                    <div id="passwordDiv">
                         <label for="password">Password<span class="required">*</span></label>
-                        <input type="text" id="password" name="password">
+                        <input type="password" id="password" name="password" minlength="10" pattern="^(?=.*\d)(?=.*[^A-Za-z0-9\s]).{10,}$" required>
                         <div>
                             <ul>
                                 <li>A minimum length of ten characters</li>
@@ -107,9 +114,9 @@
                         </div>
                     </div>
 
-                    <div>
+                    <div id="passwordCheckDiv">
                         <label for="passwordCheck">Re-enter Password<span class="required">*</span></label>
-                        <input type="text" id="passwordCheck" name="passwordCheck">
+                        <input type="password" id="passwordCheck" name="passwordCheck" required>
                         <div>
                             <ul>
                                 <li>Must match password entered above</li>

@@ -7,6 +7,14 @@
 
         <meta charset="utf-8">
 
+        <!-- Favicon - designed in Figma and exported using RealFaviconGenerator -->
+        <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
+        <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
+        <link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-title" content="Pelican" />
+        <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+
         <!-- TO DO: LINKS AND RELEVANT META TAGS -->
         <link rel="canonical" href="">
 
@@ -97,18 +105,24 @@
                                 <legend>Catch Status</legend>
 
                                 <div class="radio-div">
-                                    <input type="radio" name="caught" id="allFish" value="allFish" checked>
-                                    <label for="allFish">All Fish</label>
+                                    <label for="allFish">
+                                        <input type="radio" name="caught" id="allFish" value="allFish" checked>
+                                        <span class="radio-span"></span>
+                                        All Fish</label>
                                 </div>
 
                                 <div class="radio-div">
-                                    <input type="radio" name="caught" id="caughtOnly" value="caughtOnly">
-                                    <label for="caughtOnly">Caught</label>
+                                    <label for="caughtOnly">
+                                        <input type="radio" name="caught" id="caughtOnly" value="caughtOnly">
+                                        <span class="radio-span"></span>
+                                        Caught</label>
                                 </div>
 
                                 <div class="radio-div">
-                                    <input type="radio" name="caught" id="uncaughtOnly" value="uncaughtOnly">
-                                    <label for="uncaughtOnly">Uncaught</label>
+                                    <label for="uncaughtOnly">
+                                        <input type="radio" name="caught" id="uncaughtOnly" value="uncaughtOnly">
+                                        <span class="radio-span"></span>
+                                        Uncaught</label>
                                 </div>
                             </fieldset>
                         </div>
@@ -159,28 +173,38 @@
                                 <legend>Tags</legend>
 
                                 <div class="checkbox-div">
+                                    <label for="legendary">
                                     <input type="checkbox" id="legendary" name="legendary" value="legendary">
-                                    <label for="legendary">Legendary Fish</label>
+                                    <span class="checkbox-span"></span>
+                                        Legendary Fish</label>
                                 </div>
 
-                                <div class="checkbox-div">
+                                <div class="checkbox-div">                        
+                                    <label for="crabpot">
                                     <input type="checkbox" id="crabpot" name="crabpot" value="crabpot">
-                                    <label for="crabpot">Crabpot Fish</label>
+                                    <span class="checkbox-span"></span>
+                                        Crabpot Fish</label>
                                 </div>
 
-                                <div class="checkbox-div">
+                                <div class="checkbox-div">                                
+                                    <label for="other">
                                     <input type="checkbox" id="other" name="other" value="other">
-                                    <label for="other">Miscellaneous Fish</label>
+                                    <span class="checkbox-span"></span>
+                                        Miscellaneous Fish</label>
                                 </div>
 
-                                <div class="checkbox-div">
+                                <div class="checkbox-div">                                    
+                                    <label for="bundle">
                                     <input type="checkbox" id="bundle" name="bundle" value="bundle">
-                                    <label for="bundle">Used in Bundle</label>
+                                    <span class="checkbox-span"></span> 
+                                        Used in Bundle</label>
                                 </div>
 
-                                <div class="checkbox-div">
+                                <div class="checkbox-div">                                    
+                                    <label for="quest">
                                     <input type="checkbox" id="quest" name="quest" value="quest">
-                                    <label for="quest">Used in Quest</label>
+                                    <span class="checkbox-span"></span>
+                                        Used in Quest</label>
                                 </div>
                             </fieldset>
                         </div>

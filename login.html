@@ -7,6 +7,14 @@
 
         <meta charset="utf-8">
 
+        <!-- Favicon - designed in Figma and exported using RealFaviconGenerator -->
+        <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
+        <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
+        <link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-title" content="Pelican" />
+        <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+
         <!-- TO DO: LINKS AND RELEVANT META TAGS -->
         <link rel="canonical" href="">
 
@@ -77,11 +85,16 @@
 
                     <div>
                         <label for="password">Password</label>
-                        <input type="text" id="password" name="password">
+                        <input type="password" id="password" name="password">
                         <p>Forgot Your Password?</p>
                     </div>
 
-                    <span id="messageSpan" class="hidden">This is a message container.</span>
+                    <div id="rememberDiv">
+                        <input type="checkbox" id="remember" name="remember" value="true">
+                        <label for="remember">Remember Me</label>
+                    </div>
+
+                    <span id="messageSpan" class="hidden error">This is a message container.</span>
 
                     <div>
                         <input type="submit" value="Login">
