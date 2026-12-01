@@ -153,8 +153,10 @@ function createFishCard(id, fish){
 
 // Shows all relevant details that are not initially shown in the pool of cards.
 function showFishDetails(e){
-    document.querySelector(".fish-popup").classList.remove("hidden");
-    document.querySelector("#menuBlur").classList.remove("hidden");
+    // document.querySelector(".fish-popup").classList.remove("hidden");
+    document.querySelector(".fish-popup").classList.remove("off-screen");
+
+    document.querySelector("#menuBlur").className = "";
     document.querySelector(".fish-popup button:last-of-type").innerHTML = checkSvg;
     document.querySelector("#tagDiv").innerHTML = "";
 
@@ -181,8 +183,10 @@ function showFishDetails(e){
     document.querySelector(".fish-popup").dataset.fishId = id;
     let targetFish = fishMap.get(id);
 
+    document.querySelector(".fish-popup button:last-of-type").className = "";
     if(caughtFish.includes(id)){
         document.querySelector(".fish-popup button:last-of-type").innerHTML = xSvg;
+        document.querySelector(".fish-popup button:last-of-type").classList.add("was-caught");
     }
 
     let popupWindow = document.querySelector(".fish-popup");
@@ -325,6 +329,7 @@ function toggleCatchStatus(e){
     document.querySelector(`.fish-card[data-fish-id="${id}"]`).classList.toggle("was-caught");
     //String that will hold the value put into the toggleStatus buttons
     let buttonIcon;
+    let isCaught = false;
 
     //If fish is caught, remove from the caughtFish array and toggle status
     if(caughtFish.includes(id)){
@@ -336,6 +341,7 @@ function toggleCatchStatus(e){
     else{
         caughtFish.push(id);
         buttonIcon = xSvg;
+        isCaught = true;
     }
 
     //Assign toggleStatus buttons with the assigned string value
@@ -343,6 +349,7 @@ function toggleCatchStatus(e){
     e.target.innerHTML = buttonIcon;
     if(e.target == document.querySelector(".fish-popup #popupStatus")){
         document.querySelector(`.fish-card[data-fish-id="${id}"] .catch-button`).innerHTML = buttonIcon;
+        document.querySelector(".fish-popup button:last-of-type").classList.toggle("was-caught");
     }
 
     //Sort the array to keep fish ID in numerical order. Likely not needed, but a preference.
@@ -355,7 +362,35 @@ function toggleCatchStatus(e){
 
     // Calling this function here allows for fish to be removed from the DOM if their toggled status would remove them in a filtered search.
     // Ex: Making a fish caught while showing uncaught fish should remove the clicked fish. Calling this method here lets this happen.
-    filteredSearch();
+    if(document.querySelector('#filtersWrapper input[name="caught"]:checked').value !== "allFish"){
+        switch(document.querySelector('#filtersWrapper input[name="caught"]:checked').value){
+            case "caughtOnly":
+                if(!isCaught){
+                    document.querySelector(`.fish-card[data-fish-id="${id}"]`).remove();
+
+                    if(!document.querySelector(".fish-popup").classList.contains("hidden")){
+                        document.querySelector(".fish-popup").classList.toggle("hidden");
+                        document.querySelector("#menuBlur").classList.toggle("hidden");
+                    }
+                }
+                break;
+
+            case "uncaughtOnly":
+                if(isCaught){
+                    document.querySelector(`.fish-card[data-fish-id="${id}"]`).remove();
+
+                    if(!document.querySelector(".fish-popup").classList.contains("hidden")){
+                        document.querySelector(".fish-popup").classList.toggle("hidden");
+                        document.querySelector("#menuBlur").classList.toggle("hidden");
+                    }
+                }
+                break;
+        }
+    }
+
+    if(document.querySelector("#cardList").childElementCount === 0){
+        filteredSearch();
+    }
 }
 
 //Function that updates DOM to show filtered fish in the card pool.
@@ -453,8 +488,9 @@ function filteredSearch(e){
 
 //Allows the pop-up window to close when the close window button is clicked.
 document.querySelector(".fish-popup button:first-of-type").addEventListener("click", function(){
-    document.querySelector(".fish-popup").classList.add("hidden");
-    document.querySelector("#menuBlur").classList.add("hidden");
+    // document.querySelector(".fish-popup").classList.add("hidden");
+    document.querySelector(".fish-popup").classList.add("off-screen");
+    document.querySelector("#menuBlur").classList.add("no-opacity");
 });
 
 document.querySelector("#popupStatus").addEventListener("click", toggleCatchStatus);
