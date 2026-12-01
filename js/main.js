@@ -368,9 +368,9 @@ function toggleCatchStatus(e){
                 if(!isCaught){
                     document.querySelector(`.fish-card[data-fish-id="${id}"]`).remove();
 
-                    if(!document.querySelector(".fish-popup").classList.contains("hidden")){
-                        document.querySelector(".fish-popup").classList.toggle("hidden");
-                        document.querySelector("#menuBlur").classList.toggle("hidden");
+                    if(!document.querySelector(".fish-popup").classList.contains("off-screen")){
+                        document.querySelector(".fish-popup").classList.toggle("off-screen");
+                        document.querySelector("#menuBlur").classList.toggle("no-opacity");
                     }
                 }
                 break;
@@ -379,9 +379,9 @@ function toggleCatchStatus(e){
                 if(isCaught){
                     document.querySelector(`.fish-card[data-fish-id="${id}"]`).remove();
 
-                    if(!document.querySelector(".fish-popup").classList.contains("hidden")){
-                        document.querySelector(".fish-popup").classList.toggle("hidden");
-                        document.querySelector("#menuBlur").classList.toggle("hidden");
+                    if(!document.querySelector(".fish-popup").classList.contains("off-screen")){
+                        document.querySelector(".fish-popup").classList.toggle("off-screen");
+                        document.querySelector("#menuBlur").classList.toggle("no-opacity");
                     }
                 }
                 break;
