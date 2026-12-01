@@ -299,14 +299,6 @@ footer{
     color: var(--dark-text-1);
 }
 
-/* INDEX - GENERAL */
-/* .index-body section:not(.index-body section:first-of-type){
-} */
-
-/* .index-body p{
-    max-width: var(--body-max-width);
-} */
-
 .index-body h2{
     margin-bottom: 15px;
 }
@@ -471,6 +463,7 @@ footer{
     background: var(--body-text-color);
     border-radius: 50%;
     transform: scale(0);
+    transition: transform 0.1s ease-in-out;
 }
 
 .radio-div input:checked + .radio-span::after{
@@ -503,6 +496,7 @@ footer{
     display: block;
     background: url("/assets/svg/svg_check.svg") center, var(--body-border);
     transform: scale(0);
+    transition: transform 0.1s ease-in-out;
 }
 
 .checkbox-div input:checked + .checkbox-span::after{
@@ -516,15 +510,11 @@ footer{
 
 select, input[type=text], input[type=password], input[type=email]{
     font-size: 1rem;
-    padding: 5px 0;
+    padding: 5px 0 5px 5px;
     background-color: var(--body-bg-3);
     color: var(--body-font);
     border: 1px solid var(--body-border);
     border-radius: 5px;
-}
-
-input[type=text]{
-    padding-left: 10px;
 }
 
 #openFilters, #resetButton{
@@ -547,6 +537,8 @@ fieldset:first-of-type{
 #cardList{
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-auto-rows: 100px;
+    align-content: start;
     gap: 20px;
     margin: 0 20px;
 }
@@ -556,6 +548,7 @@ fieldset:first-of-type{
     justify-self: center;
     margin-bottom: 20px;
     max-width: 65ch;
+    grid-column: 1 / -1;
 }
 
 .fish-card{
@@ -566,6 +559,7 @@ fieldset:first-of-type{
     padding: 20px 40px;
     align-items: center;
     position: relative;
+    overflow: hidden;
 }
 
 .fish-card .card-details{
@@ -573,6 +567,7 @@ fieldset:first-of-type{
     flex-direction: row;
     margin-right: auto;
     gap: 5px;
+    min-width: 0;
 }
 
 .fish-card h3{

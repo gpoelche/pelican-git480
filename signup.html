@@ -82,7 +82,7 @@
                 <form action="#">
                     <div id="emailDiv">
                         <label for="email">Email<span class="required">*</span></label>
-                        <input type="email" id="email" name="email" required>
+                        <input type="email" id="email" name="email" placeholder="willy@pelican.com" required>
                         
                         <div>
                             <ul>
@@ -93,7 +93,7 @@
 
                     <div id="userNameDiv">
                         <label for="userName">Username<span class="required">*</span></label>
-                        <input type="text" id="userName" name="userName" minlength="5" maxlength="15" pattern="^(?=.*[a-zA-z0-9]).{5,15}$" required>
+                        <input type="text" id="userName" name="userName" minlength="5" maxlength="15" placeholder="WillyTheLegend" pattern="^(?=.*[a-zA-z0-9]).{5,15}$" required>
                         
                         <div>
                             <ul>
@@ -104,7 +104,7 @@
 
                     <div id="passwordDiv">
                         <label for="password">Password<span class="required">*</span></label>
-                        <input type="password" id="password" name="password" minlength="10" pattern="^(?=.*\d)(?=.*[^A-Za-z0-9\s]).{10,}$" required>
+                        <input type="password" id="password" name="password" minlength="10" placeholder="Enter password" pattern="^(?=.*\d)(?=.*[^A-Za-z0-9\s]).{10,}$" required>
                         <div>
                             <ul>
                                 <li>A minimum length of ten characters</li>
@@ -115,8 +115,8 @@
                     </div>
 
                     <div id="passwordCheckDiv">
-                        <label for="passwordCheck">Re-enter Password<span class="required">*</span></label>
-                        <input type="password" id="passwordCheck" name="passwordCheck" required>
+                        <label for="passwordCheck">Confirm Password<span class="required">*</span></label>
+                        <input type="password" id="passwordCheck" name="passwordCheck" placeholder="Re-enter password" required>
                         <div>
                             <ul>
                                 <li>Must match password entered above</li>
