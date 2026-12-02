@@ -148,7 +148,7 @@ function createFishCard(id, fish){
         desc = desc.slice(0,maxDesc - 3).trim() + '...';
     }
 
-    return `<section data-fish-id="${id}" class="fish-card${wasCaught ? " was-caught" : ""}"><div class="card-details"><img src="./assets/images/fish/${id}.png"><div><h3>${fish.name}</h3><p>${desc}</p></div></div><button class="catch-button">${wasCaught ? xSvg : checkSvg}</button></section>`;
+    return `<section data-fish-id="${id}" class="fish-card${wasCaught ? " was-caught" : ""}"><div class="card-details"><img src="./assets/images/fish/${id}.png" alt="An image of the ${fish.name} from Stardew Valley."><div><h3>${fish.name}</h3><p>${desc}</p></div></div><button class="catch-button">${wasCaught ? xSvg : checkSvg}</button></section>`;
 }
 
 // Shows all relevant details that are not initially shown in the pool of cards.
@@ -191,6 +191,7 @@ function showFishDetails(e){
 
     let popupWindow = document.querySelector(".fish-popup");
     popupWindow.querySelector("img").src = `assets/images/fish/${id}.png`;
+    popupWindow.querySelector("img").alt = `An image of the ${targetFish.name} from Stardew Valley.`;
     popupWindow.querySelector("h4").textContent = targetFish.name;
     popupWindow.querySelector("p").textContent = targetFish.description;
 

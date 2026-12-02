@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta name="author" content="George Poelcher III">
         <meta name="description" content="Track your progress, see key fish details and filter by traits in Pelican.">
@@ -8,12 +8,12 @@
         <meta charset="utf-8">
 
         <!-- Favicon - designed in Figma and exported using RealFaviconGenerator -->
-        <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
-        <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
-        <link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
-        <meta name="apple-mobile-web-app-title" content="Pelican" />
-        <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+        <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96">
+        <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg">
+        <link rel="shortcut icon" href="/assets/favicon/favicon.ico">
+        <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+        <meta name="apple-mobile-web-app-title" content="Pelican">
+        <link rel="manifest" href="/assets/favicon/site.webmanifest">
 
         <!-- TO DO: LINKS AND RELEVANT META TAGS -->
         <link rel="canonical" href="">
@@ -90,7 +90,7 @@
         <main>
             <h2>Fishing Tracker</h2>
 
-            <section id="filters">
+            <div id="filters">
                 <form action="#">
                     <div id="progressDiv">
                         <p>Progress</p>
@@ -212,11 +212,11 @@
                         <button id="resetButton">Reset Filters</button>
                     </div>
                 </form>
-            </section>
+            </div>
 
             <!-- Fish cards will be dynamically loaded and filtered into this section with the main JS script file -->
-            <section id="cardList">
-            </section>
+            <div id="cardList">
+            </div>
 
             <div id="menuBlur" class="no-opacity"></div>
 
@@ -225,7 +225,7 @@
                 <button class="popup-close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z"/></svg></button>
 
                 <div>
-                    <img src="" alt="">
+                    <img src="assets/images/fish/1.png" alt="This is a placeholder image.">
                     <div>
                         <h4>Fish Name</h4>
                         <p>Fish Description</p>
