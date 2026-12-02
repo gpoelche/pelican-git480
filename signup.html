@@ -93,7 +93,7 @@
 
                     <div id="userNameDiv">
                         <label for="userName">Username<span class="required">*</span></label>
-                        <input type="text" id="userName" name="userName" minlength="5" maxlength="15" placeholder="WillyTheLegend" pattern="^(?=.*[a-zA-z0-9]).{5,15}$" required>
+                        <input type="text" id="userName" name="userName" minlength="5" maxlength="15" placeholder="WillyTheLegend" pattern="^(?=.*[a-zA-Z0-9]).{5,15}$" required>
                         
                         <div>
                             <ul>
@@ -123,6 +123,8 @@
                             </ul>    
                         </div>
                     </div>
+
+                    <span id="messageSpan" class="hidden error">This is a message container.</span>
 
                     <div>
                         <input type="submit" value="Signup">
