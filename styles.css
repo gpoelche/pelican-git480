@@ -539,7 +539,7 @@ footer{
     width: 100%;
     height: 100%;
     display: block;
-    background: url("/assets/svg/svg_check.svg") center / contain, var(--body-border);
+    background: url("assets/svg/svg_check.svg") center / contain, var(--body-border);
     transform: scale(0);
     transition: transform 0.1s ease-in-out;
 }
